@@ -43,8 +43,8 @@ def resource_path(relative_path: str) -> str:
 
 def _system_ffmpeg() -> str | None:
     """
-    Find a system FFmpeg that supports hw encoders (NVENC/QSV).
-    Checks PATH first, then common Windows install locations.
+    Find a system FFmpeg that supports hw encoders (NVENC/QSV/AMF).
+    Checks PATH first, then local repo/bundled ffmpeg, then common Windows install locations.
     """
     found = shutil.which("ffmpeg") or shutil.which("ffmpeg.exe")
     if found:
@@ -57,18 +57,19 @@ def _system_ffmpeg() -> str | None:
         user_profile = os.environ.get("USERPROFILE", "")
         prog_data = os.environ.get("ProgramData", "C:\\ProgramData")
 
+        # Check local bundled directory first (resource_path or alongside project)
+        local_candidates = [
+            resource_path(os.path.join("ffmpeg", "ffmpeg.exe")),
+            resource_path("ffmpeg.exe"),
+            os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ffmpeg", "ffmpeg.exe"),
+            os.path.join(os.getcwd(), "ffmpeg", "ffmpeg.exe"),
+        ]
+        for c in local_candidates:
+            if os.path.isfile(c):
+                return c
+
         candidates = [
             os.path.join(prog_data, "chocolatey", "bin", "ffmpeg.exe"),
-            os.path.join(
-                local_app,
-                "Microsoft",
-                "WinGet",
-                "Packages",
-                "Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe",
-                "ffmpeg-7.1-full_build",
-                "bin",
-                "ffmpeg.exe",
-            ),
             os.path.join("C:\\", "ProgramData", "chocolatey", "bin", "ffmpeg.exe"),
             os.path.join("C:\\", "tools", "ffmpeg", "bin", "ffmpeg.exe"),
             os.path.join(user_profile, "scoop", "apps", "ffmpeg", "current", "bin", "ffmpeg.exe"),
@@ -190,6 +191,40 @@ _ENCODER_PROFILES = [
             "-preset", "4", "-global_quality", str(q), "-look_ahead_depth", "0",
         ],
     },
+    # ── AMD AMF ──────────────────────────────────────────────────────
+    {
+        "name": "av1_amf",
+        "label": "AV1  —  AMD AMF ⚡",
+        "is_hw": True,
+        "pixfmt": "nv12",
+        "requires_hw_ffmpeg": True,
+        "probe_size": "256x256",
+        "args": lambda q, w, h: [
+            "-quality", "speed", "-rc", "cqp", "-qp_i", str(q), "-qp_p", str(q),
+        ],
+    },
+    {
+        "name": "hevc_amf",
+        "label": "HEVC  —  AMD AMF ⚡",
+        "is_hw": True,
+        "pixfmt": "nv12",
+        "requires_hw_ffmpeg": True,
+        "probe_size": "256x256",
+        "args": lambda q, w, h: [
+            "-quality", "speed", "-rc", "cqp", "-qp_i", str(q), "-qp_p", str(q),
+        ],
+    },
+    {
+        "name": "h264_amf",
+        "label": "H.264  —  AMD AMF ⚡",
+        "is_hw": True,
+        "pixfmt": "nv12",
+        "requires_hw_ffmpeg": True,
+        "probe_size": "256x256",
+        "args": lambda q, w, h: [
+            "-quality", "speed", "-rc", "cqp", "-qp_i", str(q), "-qp_p", str(q),
+        ],
+    },
     # ── Software / CPU ───────────────────────────────────────────────
     {
         "name": "libsvtav1",
@@ -233,7 +268,7 @@ _ENCODER_PROFILES = [
         "probe_size": "64x64",
         "args": lambda q, w, h: ["-preset", "fast", "-crf", str(q), "-threads", "0"],
     },
-    # ── Archival Lossless ────────────────────────────────────────────
+    # ── Archival Lossless & Intermediate Masters ─────────────────────
     {
         "name": "ffv1",
         "label": "FFV1  —  Lossless Archival Master (MKV)",
@@ -243,6 +278,28 @@ _ENCODER_PROFILES = [
         "probe_size": "64x64",
         "args": lambda q, w, h: [
             "-level", "3", "-g", "1", "-slices", "16", "-slicecrc", "1", "-threads", "0",
+        ],
+    },
+    {
+        "name": "prores_ks",
+        "label": "ProRes 422 HQ  —  Apple ProRes (NLE Master)",
+        "is_hw": False,
+        "pixfmt": "yuv422p10le",
+        "requires_hw_ffmpeg": False,
+        "probe_size": "64x64",
+        "args": lambda q, w, h: [
+            "-profile:v", "3", "-vendor", "apl0", "-bits_per_mb", "8000", "-threads", "0",
+        ],
+    },
+    {
+        "name": "libvvenc",
+        "label": "VVC / H.266  —  Next-Gen Ultra (libvvenc)",
+        "is_hw": False,
+        "pixfmt": "yuv420p",
+        "requires_hw_ffmpeg": False,
+        "probe_size": "64x64",
+        "args": lambda q, w, h: [
+            "-preset", "faster", "-qp", str(q), "-threads", "0",
         ],
     },
 ]
@@ -278,6 +335,11 @@ def _friendly_hw_error(enc: str, stderr: str) -> str:
             return f"{enc}: no capable NVIDIA GPU found"
         if "not enough" in s and "surface" in s:
             return f"{enc}: not enough VRAM surfaces — try a lower resolution"
+
+    is_amf = "amf" in enc
+    if is_amf:
+        if "amf" in s or "driver" in s or "device" in s or "unsupported" in s:
+            return f"{enc}: AMD driver mismatch or GPU does not support this encoder"
 
     if "unsupported" in s or "not support" in s:
         return f"{enc}: GPU too old or codec not supported"
@@ -376,6 +438,8 @@ class FFmpegWriter:
         aspect_ratio: str = "4:3",
         deinterlace: str = "off",
         mask_head_switching: bool = True,
+        chroma_shift: bool = False,
+        denoise: bool = False,
     ):
         self.output_path = output_path
         self.width = width
@@ -387,6 +451,8 @@ class FFmpegWriter:
         self.aspect_ratio = aspect_ratio
         self.deinterlace = deinterlace
         self.mask_head_switching = mask_head_switching
+        self.chroma_shift = chroma_shift
+        self.denoise = denoise
         self._proc: subprocess.Popen | None = None
         self._lock = threading.Lock()
         self._stderr_lines: list[str] = []
@@ -404,10 +470,18 @@ class FFmpegWriter:
             else ["-crf", str(self.crf), "-threads", "0"]
         )
 
-        # Build video filter chain (deinterlace + head switching mask)
+        # Build video filter chain (deinterlace + restoration + head switching mask)
         vf_filters = []
         if self.mask_head_switching:
             vf_filters.append("drawbox=y=ih-12:h=12:color=black:t=fill")
+
+        if self.chroma_shift:
+            # Realign VHS chroma delay (1px horizontal delay on chroma relative to luma)
+            vf_filters.append("chromashift=cbh=1:crh=1")
+
+        if self.denoise:
+            # High-quality 3D temporal/spatial tape denoiser
+            vf_filters.append("hqdn3d=1.5:1.5:3.0:3.0")
 
         is_nvenc = "nvenc" in enc
         has_cuda_filters = False
@@ -432,21 +506,38 @@ class FFmpegWriter:
         vf_args = ["-vf", ",".join(vf_filters)] if vf_filters else []
         pixfmt_args = [] if has_cuda_filters else ["-pix_fmt", pixfmt]
 
+        # Analog VHS colorimetry tagging (BT.601) - ensures players & macOS QuickTime render correct levels
+        is_pal = abs(self.fps - 25.0) < 0.1 or self.height == 576
+        if is_pal:
+            color_args = [
+                "-color_primaries", "bt470bg",
+                "-color_trc", "gamma28",
+                "-colorspace", "bt470bg",
+                "-color_range", "tv",
+            ]
+        else:
+            color_args = [
+                "-color_primaries", "smpte170m",
+                "-color_trc", "smpte170m",
+                "-colorspace", "smpte170m",
+                "-color_range", "tv",
+            ]
+
         cmd = [
             ff, "-y",
-            "-thread_queue_size", "512",
+            "-thread_queue_size", "1024",
             "-f", "rawvideo", "-pix_fmt", "bgr24",
             "-s", f"{self.width}x{self.height}",
             "-r", str(self.fps),
             "-i", "pipe:0",
         ] + vf_args + [
             "-c:v", enc,
-        ] + enc_args + pixfmt_args + [
+        ] + enc_args + pixfmt_args + color_args + [
             "-aspect", self.aspect_ratio,
         ]
 
-        if self.output_path.lower().endswith(".mp4"):
-            cmd += ["-movflags", "+faststart"]
+        if self.output_path.lower().endswith((".mp4", ".mov")):
+            cmd += ["-movflags", "+faststart+write_colr"]
 
         cmd.append(self.output_path)
 

@@ -80,6 +80,8 @@ def main():
 
     print()
     print("🔧 Build Dependencies:")
+    all_ok &= check_dependency("maturin", "maturin")
+    all_ok &= check_dependency("pyinstaller", "PyInstaller")
     all_ok &= check_dependency("setuptools", "setuptools")
     all_ok &= check_dependency("wheel", "wheel")
 
@@ -87,12 +89,23 @@ def main():
     print("🛠️  Development Dependencies (Optional):")
     check_dependency("mypy", "mypy", "(optional - type checking)")
     check_dependency("ruff", "ruff", "(optional - linting)")
+    check_dependency("pytest", "pytest", "(optional - unit tests)")
 
     print()
     print("💾 System Tools:")
-    # Check for FFmpeg
-    has_ffmpeg_system = check_external_tool("ffmpeg", "-version")
-    if not has_ffmpeg_system:
+    # Check for FFmpeg (PATH, local bundled, WinGet, or imageio-ffmpeg)
+    ff_path = None
+    try:
+        from vhs_lib.ffmpeg import _system_ffmpeg, _find_ffmpeg
+        ff_path = _system_ffmpeg() or _find_ffmpeg()
+    except Exception:
+        pass
+
+    if ff_path and Path(ff_path).exists():
+        print(f"✅ FFmpeg found: {ff_path}")
+    elif check_external_tool("ffmpeg", "-version"):
+        pass
+    else:
         print("   ⚠️  System FFmpeg not required (uses bundled imageio-ffmpeg)")
         print("   For GPU encoding: run 'winget install ffmpeg' (Windows)")
 

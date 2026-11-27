@@ -276,11 +276,11 @@ class AudioRecorder:
             is_mp4 = vpath.suffix.lower() == ".mp4"
             is_mkv = vpath.suffix.lower() == ".mkv"
 
-            # Use lossless FLAC for MKV/FFV1 or AAC 192k for MP4/delivery
+            # Use lossless FLAC for MKV/FFV1 or pristine AAC 256k for MP4/delivery
             audio_codec = (
                 ["-c:a", "flac"]
                 if (is_mkv and self.is_lossless)
-                else ["-c:a", "aac", "-b:a", "192k"]
+                else ["-c:a", "aac", "-b:a", "256k"]
             )
 
             cmd = [
@@ -294,7 +294,7 @@ class AudioRecorder:
                 "-shortest",
             ]
             if is_mp4:
-                cmd += ["-movflags", "+faststart"]
+                cmd += ["-movflags", "+faststart+write_colr"]
             cmd.append(str(out_tmp))
 
             try:
