@@ -233,6 +233,8 @@ class CaptureThread(QThread):
             aspect_ratio=cfg.get("aspect_ratio", "4:3"),
             deinterlace=cfg.get("deinterlace", "off"),
             mask_head_switching=cfg.get("mask_head_switching", True),
+            chroma_shift=cfg.get("chroma_fix", False),
+            denoise=cfg.get("denoise", False),
         )
         new_w.start()
 
@@ -1093,6 +1095,16 @@ class VHSCapture(QMainWindow):
         self.chk_mask_head.setChecked(True)
         self.chk_mask_head.setStyleSheet(f"color:{MUTED};font-size:13px")
         cap_lay.addWidget(self.chk_mask_head)
+
+        self.chk_chroma_fix = QCheckBox("Fix VHS chroma delay (color shift correction)")
+        self.chk_chroma_fix.setChecked(False)
+        self.chk_chroma_fix.setStyleSheet(f"color:{MUTED};font-size:13px")
+        cap_lay.addWidget(self.chk_chroma_fix)
+
+        self.chk_denoise = QCheckBox("Tape noise reduction (FFmpeg hq3d)")
+        self.chk_denoise.setChecked(False)
+        self.chk_denoise.setStyleSheet(f"color:{MUTED};font-size:13px")
+        cap_lay.addWidget(self.chk_denoise)
         right.addWidget(cap_card)
 
         # 3. Audio Settings
@@ -1450,6 +1462,8 @@ class VHSCapture(QMainWindow):
             "aspect_ratio":        aspect_val,
             "deinterlace":         deint_val,
             "mask_head_switching": self.chk_mask_head.isChecked(),
+            "chroma_fix":          self.chk_chroma_fix.isChecked(),
+            "denoise":             self.chk_denoise.isChecked(),
             "blue_threshold":      self.sl_thresh.value() / 100,
             "min_blue_seconds":    self.sl_mindur.value() / 10,
             "auto_split_blue":     self.chk_auto_split_blue.isChecked(),
@@ -1529,6 +1543,10 @@ class VHSCapture(QMainWindow):
             self.sl_mindur.setValue(int(cfg.get("min_blue_seconds", 1.5) * 10))
         if "mask_head_switching" in cfg:
             self.chk_mask_head.setChecked(cfg.get("mask_head_switching", True))
+        if "chroma_fix" in cfg:
+            self.chk_chroma_fix.setChecked(cfg.get("chroma_fix", False))
+        if "denoise" in cfg:
+            self.chk_denoise.setChecked(cfg.get("denoise", False))
         if "audio_hum_filter" in cfg:
             self.chk_hum_filter.setChecked(cfg.get("audio_hum_filter", True))
         if "audio_normalize" in cfg:

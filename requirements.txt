@@ -1,21 +1,22 @@
 # Core application dependencies
-PyQt6>=6.5.0          # Stable GUI framework with modern Wayland/Windows 11 support
-opencv-python>=4.8.0  # Webcam capture and frame processing
-numpy>=1.26.0         # Frame operations and fast array manipulation
+PyQt6>=6.12.0          # Modern GUI framework with Windows 11 and Wayland support
+opencv-python>=5.1.0  # Video capture and frame processing
+numpy>=2.5.0          # Frame operations and SIMD-accelerated array manipulation
 
 # Audio support (optional - audio meter disabled if unavailable)
-sounddevice>=0.4.6
+sounddevice>=0.5.0
 
 # FFmpeg backend (provides bundled binary fallback)
-imageio-ffmpeg>=0.5.1
+imageio-ffmpeg>=0.8.0
 
 # Build/packaging dependencies
-setuptools>=68.0.0    # For building the Rust extension
-wheel>=0.42.0         # Wheel building support
-cibuildwheel>=2.16.0  # CI/CD wheel building
+maturin>=1.16.0       # Rust extension build tool
+setuptools>=84.0.0    # Package distribution and build support
+wheel>=0.48.0         # Wheel building support
+cibuildwheel>=4.3.0   # CI/CD cross-platform wheel building
 
 # Development dependencies
-mypy>=1.8.0
-ruff>=0.8.0
-pytest>=8.0.0
-pyinstaller>=6.10.0   # Windows executable build tool
+mypy>=2.4.0
+ruff>=0.17.0
+pytest>=9.2.0
+pyinstaller>=6.22.0   # Windows executable build tool

@@ -157,6 +157,7 @@ python -m PyInstaller ^
     --hidden-import "cv2" ^
     --hidden-import "numpy" ^
     --hidden-import "vhs_core" ^
+    --hidden-import "vhs_lib" ^
     --hidden-import "sounddevice" ^
     --hidden-import "imageio_ffmpeg" ^
     --hidden-import "PyQt6.QtCore" ^
@@ -164,6 +165,7 @@ python -m PyInstaller ^
     --hidden-import "PyQt6.QtWidgets" ^
     --collect-all "cv2" ^
     --collect-all "vhs_core" ^
+    --collect-all "vhs_lib" ^
     --collect-all "sounddevice" ^
     --collect-all "imageio_ffmpeg" ^
     vhs_capture.py >> "%LOGFILE%" 2>&1
@@ -189,8 +191,7 @@ echo Executables:
 echo   - dist\VHS Capture.exe (with embedded icon & version resource)
 echo   - dist\VHS Capture v0.4.1.exe
 echo.
-echo FFmpeg : bundled via imageio-ffmpeg (libsvtav1/libx264)
-echo For GPU encoding (NVENC/QSV) also install:
-echo    winget install ffmpeg
+echo FFmpeg : bundled 9.1 shared build in ffmpeg\ & imageio-ffmpeg fallback
+echo GPU encoding : NVENC, Intel QuickSync, and AMD AMF supported
 echo ============================================================
 pause

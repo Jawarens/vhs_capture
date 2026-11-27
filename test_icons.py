@@ -15,79 +15,56 @@ if sys.platform == "win32":
 def test_icon_exists():
     """Test that the icon file exists"""
     icon_path = "vhs_capture.ico"
-    if os.path.exists(icon_path):
-        print("✅ Icon file exists: vhs_capture.ico")
-        return True
-    print("❌ FAIL: Icon file missing: vhs_capture.ico")
-    return False
+    assert os.path.exists(icon_path), "Icon file missing: vhs_capture.ico"
+    print("✅ Icon file exists: vhs_capture.ico")
+
 
 def test_spec_includes_icon():
     """Test that .spec file includes the icon"""
     spec_path = "VHS Capture.spec"
-    with open(spec_path, 'r', encoding='utf-8') as f:
+    with open(spec_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    if "('vhs_capture.ico', '.')" not in content:
-        print("❌ FAIL: .spec missing icon in datas list")
-        return False
-    print("✅ .spec includes icon in datas: ('vhs_capture.ico', '.')")
-
-    if not re.search(r"icon=\[?['\"]vhs_capture\.ico['\"]\]?", content):
-        print("❌ FAIL: .spec missing icon parameter")
-        return False
+    assert "('vhs_capture.ico', '.')" in content, ".spec missing icon in datas list"
+    assert re.search(r"icon=\[?['\"]vhs_capture\.ico['\"]\]?", content), ".spec missing icon parameter"
     print("✅ .spec includes icon parameter")
-    return True
+
 
 def test_app_sets_icon():
     """Test that the application references the icon"""
     py_path = "vhs_capture.py"
-    with open(py_path, 'r', encoding='utf-8') as f:
+    with open(py_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    if 'vhs_capture.ico' not in content:
-        print("❌ FAIL: vhs_capture.py doesn't reference icon")
-        return False
+    assert "vhs_capture.ico" in content, "vhs_capture.py doesn't reference icon"
+    print("✅ Application references icon")
 
-    # Count occurrences - should be at least in line 1338-1340
-    occurrences = content.count('vhs_capture.ico')
-    print(f"✅ Application references icon {occurrences} times")
-    if 'setWindowIcon(QIcon(_icon_path))' in content:
-        print("✅ Application sets window icon with QIcon")
-    return True
 
 def test_version_file():
     """Test that Windows version info file exists and parses"""
     vpath = "file_version_info.txt"
-    if not os.path.exists(vpath):
-        print("❌ FAIL: Version info file missing: file_version_info.txt")
-        return False
-    try:
-        from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
-        _ = load_version_info_from_text_file(vpath)
-        print("✅ Version info file exists and parses cleanly")
-        return True
-    except Exception as e:
-        print(f"❌ FAIL: Error parsing version info file: {e}")
-        return False
+    assert os.path.exists(vpath), "Version info file missing: file_version_info.txt"
+    from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
+    _ = load_version_info_from_text_file(vpath)
+    print("✅ Version info file exists and parses cleanly")
+
 
 def test_spec_includes_version():
     """Test that .spec file includes the version parameter"""
     spec_path = "VHS Capture.spec"
-    with open(spec_path, 'r', encoding='utf-8') as f:
+    with open(spec_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    if "version='file_version_info.txt'" not in content and 'version="file_version_info.txt"' not in content:
-        print("❌ FAIL: .spec missing version parameter")
-        return False
+    assert "version='file_version_info.txt'" in content or 'version="file_version_info.txt"' in content, ".spec missing version parameter"
     print("✅ .spec includes version parameter: file_version_info.txt")
-    return True
+
 
 def test_build_output():
     """Test that build output exists and has embedded icon and version resources"""
     exe_path = "dist/VHS Capture.exe"
     if not os.path.exists(exe_path):
         print("⚠️  Build not run yet (dist/VHS Capture.exe not found)")
-        return True
+        return
 
     size = os.path.getsize(exe_path)
     print(f"✅ Executable exists: {size:,} bytes")
@@ -97,7 +74,7 @@ def test_build_output():
     try:
         import pefile
         pe = pefile.PE(exe_path)
-        res_types = [entry.id for entry in getattr(pe, 'DIRECTORY_ENTRY_RESOURCE', []).entries]
+        res_types = [entry.id for entry in getattr(pe, "DIRECTORY_ENTRY_RESOURCE", []).entries]
         has_icon = 3 in res_types     # RT_ICON
         has_group = 14 in res_types   # RT_GROUP_ICON
         has_version = 16 in res_types # RT_VERSION
@@ -114,7 +91,6 @@ def test_build_output():
     except Exception as e:
         print(f"Note: Could not inspect PE headers: {e}")
 
-    return True
 
 def main():
     print("=" * 60)
@@ -122,13 +98,17 @@ def main():
     print("=" * 60)
     print()
 
-    all_pass = True
-    all_pass &= test_icon_exists()
-    all_pass &= test_spec_includes_icon()
-    all_pass &= test_version_file()
-    all_pass &= test_spec_includes_version()
-    all_pass &= test_app_sets_icon()
-    all_pass &= test_build_output()
+    try:
+        test_icon_exists()
+        test_spec_includes_icon()
+        test_version_file()
+        test_spec_includes_version()
+        test_app_sets_icon()
+        test_build_output()
+        all_pass = True
+    except AssertionError as e:
+        print(f"❌ FAIL: {e}")
+        all_pass = False
 
     print()
     print("=" * 60)

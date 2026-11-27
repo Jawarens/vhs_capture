@@ -26,6 +26,7 @@ pyinstaller \
     --hidden-import "cv2" \
     --hidden-import "numpy" \
     --hidden-import "vhs_core" \
+    --hidden-import "vhs_lib" \
     --hidden-import "sounddevice" \
     --hidden-import "imageio_ffmpeg" \
     --hidden-import "PyQt6.QtCore" \
@@ -33,6 +34,7 @@ pyinstaller \
     --hidden-import "PyQt6.QtWidgets" \
     --collect-all "cv2" \
     --collect-all "vhs_core" \
+    --collect-all "vhs_lib" \
     --collect-all "sounddevice" \
     --collect-all "imageio_ffmpeg" \
     vhs_capture.py

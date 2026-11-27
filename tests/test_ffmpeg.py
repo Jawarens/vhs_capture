@@ -27,6 +27,12 @@ def test_friendly_hw_error_qsv():
     assert "MFX session failed" in msg
 
 
+def test_friendly_hw_error_amf():
+    err = "AMF failed to initialize driver or device"
+    msg = _friendly_hw_error("h264_amf", err)
+    assert "AMD driver" in msg or "AMD" in msg
+
+
 def test_ffmpeg_writer_command_line_filters():
     writer = FFmpegWriter(
         output_path="test_out.mp4",
@@ -66,8 +72,55 @@ def test_ffmpeg_writer_command_line_filters():
 
         # Check codec and output flags
         assert "-c:v" in cmd and "libsvtav1" in cmd
-        assert "-movflags" in cmd and "+faststart" in cmd
+        assert "-movflags" in cmd
+        mov_idx = cmd.index("-movflags")
+        assert "+faststart" in cmd[mov_idx + 1]
+        assert "+write_colr" in cmd[mov_idx + 1]
+
+        # Check BT.601 PAL color tagging
+        assert "-color_primaries" in cmd and "bt470bg" in cmd
+        assert "-color_range" in cmd and "tv" in cmd
         assert cmd[-1] == "test_out.mp4"
+
+
+def test_ffmpeg_writer_restoration_filters():
+    writer = FFmpegWriter(
+        output_path="test_restoration.mp4",
+        width=720,
+        height=480,
+        fps=29.97,
+        encoder="libx264",
+        crf=20,
+        chroma_shift=True,
+        denoise=True,
+        mask_head_switching=False,
+    )
+
+    with patch("subprocess.Popen") as mock_popen:
+        mock_proc = MagicMock()
+        mock_popen.return_value = mock_proc
+        writer.start()
+
+        args, _ = mock_popen.call_args
+        cmd = args[0]
+
+        vf_idx = cmd.index("-vf")
+        filters = cmd[vf_idx + 1]
+        assert "chromashift=cbh=1:crh=1" in filters
+        assert "hqdn3d=1.5:1.5:3.0:3.0" in filters
+
+        # Check NTSC color tagging
+        assert "-color_primaries" in cmd and "smpte170m" in cmd
+        assert "-color_range" in cmd and "tv" in cmd
+
+
+def test_encoder_profiles_include_ffmpeg91_codecs():
+    from vhs_lib.ffmpeg import _ENCODER_PROFILES
+    names = [p["name"] for p in _ENCODER_PROFILES]
+    assert "prores_ks" in names
+    assert "libvvenc" in names
+    assert "av1_amf" in names
+    assert "ffv1" in names
 
 
 def test_writer_thread_broken_pipe_reporting():
