@@ -86,7 +86,7 @@ fn detect_blue(
     sample_w: usize,
     sample_h: usize,
 ) -> PyResult<f32> {
-    let ratio = py.allow_threads(|| {
+    let ratio = py.detach(|| {
         let stride   = width * 3;
         let x_step   = (width  << 16) / sample_w;   // fixed-point 16.16
         let y_step   = (height << 16) / sample_h;
@@ -200,7 +200,7 @@ fn analyse_signals(
     sample_w: usize,
     sample_h: usize,
 ) -> PyResult<(f32, f32, f32, bool)> {
-    let result = py.allow_threads(|| compute_signals(buf, width, height, sample_w, sample_h));
+    let result = py.detach(|| compute_signals(buf, width, height, sample_w, sample_h));
     Ok(result)
 }
 
@@ -215,7 +215,7 @@ fn analyse_signals(
 #[allow(clippy::chunks_exact_to_as_chunks)]
 fn bgr_to_rgb<'py>(py: Python<'py>, buf: &[u8]) -> PyResult<Bound<'py, PyBytes>> {
     let len = buf.len();
-    let out = py.allow_threads(|| {
+    let out = py.detach(|| {
         let mut v = Vec::with_capacity(len);
         let chunks = buf.chunks_exact(3);
         let remainder = chunks.remainder();
@@ -232,7 +232,7 @@ fn bgr_to_rgb<'py>(py: Python<'py>, buf: &[u8]) -> PyResult<Bound<'py, PyBytes>>
         }
         v
     });
-    Ok(PyBytes::new_bound(py, &out))
+    Ok(PyBytes::new(py, &out))
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -278,7 +278,7 @@ impl FrameQueue {
         // PyBytes::new_bound copies, but the data lifetime is controlled by Arc.
         // On PyO3 0.22 there is no zero-copy bytes exposure without unsafe;
         // this is still only ONE copy vs the previous TWO (push copy + pop copy).
-        Some(PyBytes::new_bound(py, &frame_arc))
+        Some(PyBytes::new(py, &frame_arc))
     }
 
     fn clear(&self) {

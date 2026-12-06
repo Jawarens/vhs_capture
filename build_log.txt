@@ -1,59 +1,145 @@
-Build started 2026-10-09 12:31:18,37 
-Requirement already satisfied: maturin in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (1.15.0)
-Requirement already satisfied: PyQt6 in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (6.11.0)
-Requirement already satisfied: opencv-python in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (5.0.0.93)
-Requirement already satisfied: numpy in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (2.5.3)
-Requirement already satisfied: sounddevice in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (0.5.6)
-Requirement already satisfied: imageio-ffmpeg in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (0.6.0)
-Requirement already satisfied: pyinstaller in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (6.22.3)
-Requirement already satisfied: PyQt6-sip<14,>=13.8 in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (from PyQt6) (13.13.0)
-Requirement already satisfied: PyQt6-Qt6<6.12.0,>=6.11.0 in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (from PyQt6) (6.11.2)
-Requirement already satisfied: cffi in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (from sounddevice) (2.1.1)
-Requirement already satisfied: altgraph in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (0.17.5)
-Requirement already satisfied: packaging>=22.0 in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (26.3)
-Requirement already satisfied: pefile>=2022.5.30 in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (2024.8.26)
-Requirement already satisfied: pyinstaller-hooks-contrib>=2026.7 in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (2026.8)
-Requirement already satisfied: pywin32-ctypes>=0.2.1 in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (0.2.3)
-Requirement already satisfied: setuptools>=42.0.0 in C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pyinstaller) (84.0.0)
-Requirement already satisfied: pycparser in C:\Users\Diagnos\AppData\Roaming\Python\Python314\site-packages (from cffi->sounddevice) (3.1)
-🐍 Found CPython 3.14 at C:\Users\Diagnos\AppData\Local\Programs\Python\Python314\python.exe
-🔗 Found pyo3 bindings
+Build started 2026-12-03 12:17:51,83 
+Requirement already satisfied: maturin in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (1.16.0)
+Requirement already satisfied: PyQt6 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (6.12.1)
+Requirement already satisfied: opencv-python in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (5.1.0.95)
+Requirement already satisfied: numpy in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (2.5.5)
+Requirement already satisfied: sounddevice in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (0.5.6)
+Requirement already satisfied: imageio-ffmpeg in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (0.8.1)
+Collecting imageio-ffmpeg
+  Downloading imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl.metadata (1.5 kB)
+Requirement already satisfied: pyinstaller in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (6.22.3)
+Requirement already satisfied: PyQt6-sip<14,>=13.13 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from PyQt6) (13.13.1)
+Requirement already satisfied: PyQt6-Qt6<6.13.0,>=6.12.0 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from PyQt6) (6.12.0)
+Requirement already satisfied: cffi in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from sounddevice) (2.1.1)
+Requirement already satisfied: altgraph in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (0.17.5)
+Requirement already satisfied: packaging>=22.0 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (26.3)
+Requirement already satisfied: pefile>=2022.5.30 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (2024.8.26)
+Requirement already satisfied: pyinstaller-hooks-contrib>=2026.7 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (2026.10)
+Requirement already satisfied: pywin32-ctypes>=0.2.1 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (0.2.3)
+Requirement already satisfied: setuptools>=42.0.0 in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from pyinstaller) (84.2.1)
+Requirement already satisfied: pycparser in C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages (from cffi->sounddevice) (3.12)
+Downloading imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl (38.9 MB)
+   ---------------------------------------- 38.9/38.9 MB 55.0 MB/s  0:00:00
+Installing collected packages: imageio-ffmpeg
+  Attempting uninstall: imageio-ffmpeg
+    Found existing installation: imageio-ffmpeg 0.8.1
+    Uninstalling imageio-ffmpeg-0.8.1:
+      Successfully uninstalled imageio-ffmpeg-0.8.1
+Successfully installed imageio-ffmpeg-0.8.2
+🔗 Found pyo3 bindings with abi3-py3.10 support
 📡 Using build options features from pyproject.toml
-   Compiling pyo3-ffi v0.22.6
-   Compiling pyo3-macros-backend v0.22.6
-error: failed to run custom build command for `pyo3-ffi v0.22.6`
-
-Caused by:
-  process didn't exit successfully: `C:\Users\Diagnos\Documents\GitHub\vhs_capture-main\vhs_core\target\release\build\pyo3-ffi-9694296958b23584\build-script-build` (exit code: 1)
-  --- stdout
-  cargo:rustc-check-cfg=cfg(Py_LIMITED_API)
-  cargo:rustc-check-cfg=cfg(PyPy)
-  cargo:rustc-check-cfg=cfg(GraalPy)
-  cargo:rustc-check-cfg=cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))
-  cargo:rustc-check-cfg=cfg(invalid_from_utf8_lint)
-  cargo:rustc-check-cfg=cfg(pyo3_disable_reference_pool)
-  cargo:rustc-check-cfg=cfg(pyo3_leak_on_drop_without_reference_pool)
-  cargo:rustc-check-cfg=cfg(diagnostic_namespace)
-  cargo:rustc-check-cfg=cfg(c_str_lit)
-  cargo:rustc-check-cfg=cfg(Py_3_7)
-  cargo:rustc-check-cfg=cfg(Py_3_8)
-  cargo:rustc-check-cfg=cfg(Py_3_9)
-  cargo:rustc-check-cfg=cfg(Py_3_10)
-  cargo:rustc-check-cfg=cfg(Py_3_11)
-  cargo:rustc-check-cfg=cfg(Py_3_12)
-  cargo:rustc-check-cfg=cfg(Py_3_13)
-  cargo:rerun-if-env-changed=PYO3_CROSS
-  cargo:rerun-if-env-changed=PYO3_CROSS_LIB_DIR
-  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_VERSION
-  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_IMPLEMENTATION
-  cargo:rerun-if-env-changed=PYO3_PRINT_CONFIG
-  cargo:rerun-if-env-changed=PYO3_USE_ABI3_FORWARD_COMPATIBILITY
-
-  --- stderr
-  error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported version (3.13)
-  = help: please check if an updated version of PyO3 is available. Current version: 0.22.6
-  = help: set PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 to suppress this check and build anyway using the stable ABI
-warning: build failed, waiting for other jobs to finish...
-💥 maturin failed
-  Caused by: Failed to build a native library through cargo
-  Caused by: Cargo build finished with "exit code: 101": `"cargo" "rustc" "--profile" "release" "--features" "pyo3/extension-module" "--message-format" "json-render-diagnostics" "--manifest-path" "C:\\Users\\Diagnos\\Documents\\GitHub\\vhs_capture-main\\vhs_core\\Cargo.toml" "--lib"`
+   Compiling vhs_core v0.4.1 (C:\Users\Jawarens\Documents\GitHub\vhs_capture\vhs_core)
+    Finished `release` profile [optimized] target(s) in 3.17s
+📦 Built wheel for abi3 Python ≥ 3.10 to C:\Users\Jawarens\Documents\GitHub\vhs_capture\vhs_core\target\wheels\vhs_core-0.4.1-cp310-abi3-win_amd64.whl
+Processing .\target\wheels\vhs_core-0.4.1-cp310-abi3-win_amd64.whl
+Installing collected packages: vhs-core
+  Attempting uninstall: vhs-core
+    Found existing installation: vhs_core 0.4.0
+    Uninstalling vhs_core-0.4.0:
+      Successfully uninstalled vhs_core-0.4.0
+Successfully installed vhs-core-0.4.1
+Rendered high-res preview icon: C:\Users\Jawarens\Documents\GitHub\vhs_capture\vhs_camcorder_icon.png
+Generated multi-size ICO: C:\Users\Jawarens\Documents\GitHub\vhs_capture\vhs_capture.ico with sizes: [16, 32, 48, 64, 128, 256]
+415 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+415 INFO: Python: 3.12.10
+428 INFO: Platform: Windows-11-10.0.26320-SP0
+429 INFO: Python environment: C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0
+430 INFO: wrote C:\Users\Jawarens\Documents\GitHub\vhs_capture\VHS Capture.spec
+5618 WARNING: collect_data_files - skipping data collection for module 'sounddevice' as it is not a package.
+5620 WARNING: collect_dynamic_libs - skipping library collection for module 'sounddevice' as it is not a package.
+7802 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Jawarens\\Documents\\GitHub\\vhs_capture',
+ 'C:\\Program '
+ 'Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\python312.zip',
+ 'C:\\Program '
+ 'Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\DLLs',
+ 'C:\\Program '
+ 'Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib',
+ 'C:\\Program '
+ 'Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0',
+ 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages',
+ 'C:\\Program '
+ 'Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\Lib\\site-packages',
+ 'C:\\Users\\Jawarens\\Documents\\GitHub\\vhs_capture']
+8212 INFO: Appending 'binaries' from .spec
+8212 INFO: Appending 'datas' from .spec
+8223 INFO: checking Analysis
+8224 INFO: Building Analysis because Analysis-00.toc is non existent
+8224 INFO: Looking for Python shared library...
+8224 INFO: Using Python shared library: C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\python312.dll
+8224 INFO: Running Analysis Analysis-00.toc
+8224 INFO: Target bytecode optimization level: 0
+8224 INFO: Initializing module dependency graph...
+8225 INFO: Initializing module graph hook caches...
+8302 INFO: Analyzing modules for base_library.zip ...
+9044 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+9826 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+10534 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+11370 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+11759 INFO: Caching module dependency graph...
+11789 INFO: Analyzing C:\Users\Jawarens\Documents\GitHub\vhs_capture\vhs_capture.py
+11875 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+11896 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12329 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+12863 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12875 INFO: SetuptoolsInfo: initializing cached setuptools info...
+14017 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+14166 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+14350 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+15040 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+15163 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+16390 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+17109 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17843 INFO: Processing standard module hook 'hook-PyQt6.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+18539 INFO: Processing standard module hook 'hook-PyQt6.QtCore.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+22625 INFO: Processing standard module hook 'hook-PyQt6.QtGui.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+43387 INFO: Processing standard module hook 'hook-PyQt6.QtWidgets.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+47803 INFO: Processing standard module hook 'hook-imageio_ffmpeg.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+47857 INFO: Processing standard module hook 'hook-sounddevice.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+47901 INFO: Analyzing hidden import 'cv2.config'
+47901 INFO: Analyzing hidden import 'cv2.config-3'
+47909 INFO: Analyzing hidden import 'cv2.cv2'
+47909 INFO: Analyzing hidden import 'cv2.data'
+47915 INFO: Analyzing hidden import 'cv2.load_config_py2'
+47922 INFO: Analyzing hidden import 'cv2.mat_wrapper'
+47929 INFO: Analyzing hidden import 'cv2.misc'
+47942 INFO: Analyzing hidden import 'cv2.typing'
+47951 INFO: Analyzing hidden import 'cv2.utils'
+47957 INFO: Analyzing hidden import 'imageio_ffmpeg.binaries'
+47957 INFO: Processing module hooks (post-graph stage)...
+48005 INFO: Performing binary vs. data reclassification (214 entries)
+49212 INFO: Looking for ctypes DLLs
+49245 INFO: Analyzing run-time hooks ...
+49246 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+49256 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+49265 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+49276 INFO: Including run-time hook 'pyi_rth_pyqt6.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+49286 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+49301 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyInstaller\\hooks'
+49331 INFO: Creating base_library.zip...
+49347 INFO: Looking for dynamic libraries
+50325 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyQt6\\Qt6\\bin', 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\numpy.libs', 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\cv2\\../../x64/vc17/bin']
+50325 INFO: Extra DLL search directories (PATH): ['C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\cv2\\../../x64/vc17/bin', 'C:\\Users\\Jawarens\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\PyQt6\\Qt6\\bin']
+51395 INFO: Warnings written to C:\Users\Jawarens\Documents\GitHub\vhs_capture\build\VHS Capture\warn-VHS Capture.txt
+51418 INFO: Graph cross-reference written to C:\Users\Jawarens\Documents\GitHub\vhs_capture\build\VHS Capture\xref-VHS Capture.html
+51466 INFO: checking PYZ
+51466 INFO: Building PYZ because PYZ-00.toc is non existent
+51466 INFO: Building PYZ (ZlibArchive) C:\Users\Jawarens\Documents\GitHub\vhs_capture\build\VHS Capture\PYZ-00.pyz
+51773 INFO: Building PYZ (ZlibArchive) C:\Users\Jawarens\Documents\GitHub\vhs_capture\build\VHS Capture\PYZ-00.pyz completed successfully.
+51792 INFO: checking PKG
+51792 INFO: Building PKG because PKG-00.toc is non existent
+51792 INFO: Building PKG (CArchive) VHS Capture.pkg
+75128 INFO: Building PKG (CArchive) VHS Capture.pkg completed successfully.
+75132 INFO: Bootloader C:\Users\Jawarens\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+75133 INFO: checking EXE
+75133 INFO: Building EXE because EXE-00.toc is non existent
+75133 INFO: Building EXE from EXE-00.toc
+75133 INFO: Copying bootloader EXE to C:\Users\Jawarens\Documents\GitHub\vhs_capture\dist\VHS Capture.exe
+75199 INFO: Copying icon to EXE
+75233 INFO: Copying version information to EXE
+75265 INFO: Copying 0 resources to EXE
+75265 INFO: Embedding manifest in EXE
+75296 INFO: Appending PKG archive to EXE
+75436 INFO: Fixing EXE headers
+75945 INFO: Building EXE from EXE-00.toc completed successfully.
+75950 INFO: Build complete! The results are available in: C:\Users\Jawarens\Documents\GitHub\vhs_capture\dist
