@@ -30,7 +30,7 @@ _NO_WINDOW: dict[str, int] = (
 )
 
 try:
-    import sounddevice as sd
+    import sounddevice as sd  # type: ignore[import-untyped]
     _AUDIO_AVAILABLE = True
 except (ImportError, OSError):
     sd = None
@@ -39,7 +39,7 @@ except (ImportError, OSError):
 
 class AudioMeterThread(QThread):
     """Reads microphone/line-in and emits RMS level (0.0–1.0) 20x/sec."""
-    level = pyqtSignal(float)
+    level = pyqtSignal(float)  # type: ignore[call-arg]
 
     def __init__(self, device_name: str = ""):
         super().__init__()
@@ -94,7 +94,11 @@ def list_audio_devices(ffmpeg_bin: str) -> list[str]:
         ]
         try:
             r = subprocess.run(
-                cmd, capture_output=True, timeout=6, check=False, **_NO_WINDOW
+                cmd,
+                capture_output=True,
+                timeout=6,
+                check=False,
+                creationflags=_NO_WINDOW.get("creationflags", 0),
             )
             output = r.stderr.decode(errors="replace")
             for line in output.splitlines():
@@ -334,7 +338,7 @@ class AudioRecorder:
 
 
 class _AudioScanner(QThread):
-    done = pyqtSignal(list)
+    done = pyqtSignal(list)  # type: ignore[call-arg]
 
     def run(self):
         from .ffmpeg import FFMPEG_BIN, _system_ffmpeg

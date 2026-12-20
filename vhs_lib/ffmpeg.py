@@ -14,6 +14,7 @@ import threading
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -27,8 +28,10 @@ _NO_WINDOW: dict[str, int] = (
 )
 
 # Check if native Rust frame queue is available
+_vhs_core: Any = None
 try:
-    import vhs_core as _vhs_core
+    import vhs_core as _vhs_core_mod
+    _vhs_core = _vhs_core_mod
     _RUST_AVAILABLE = hasattr(_vhs_core, "FrameQueue")
 except ImportError:
     _vhs_core = None
@@ -43,20 +46,10 @@ def resource_path(relative_path: str) -> str:
 
 def _system_ffmpeg() -> str | None:
     """
-    Find a system FFmpeg that supports hw encoders (NVENC/QSV/AMF).
-    Checks PATH first, then local repo/bundled ffmpeg, then common Windows install locations.
+    Find a working FFmpeg that supports hw encoders (NVENC/QSV/AMF).
+    Checks local repo/bundled ffmpeg first, then PATH, then common Windows install locations.
     """
-    found = shutil.which("ffmpeg") or shutil.which("ffmpeg.exe")
-    if found:
-        return found
-
     if sys.platform == "win32":
-        local_app = os.environ.get("LOCALAPPDATA", "")
-        prog_files = os.environ.get("ProgramFiles", "C:\\Program Files")
-        prog_files_x86 = os.environ.get("ProgramFiles(x86)", "C:\\Program Files (x86)")
-        user_profile = os.environ.get("USERPROFILE", "")
-        prog_data = os.environ.get("ProgramData", "C:\\ProgramData")
-
         # Check local bundled directory first (resource_path or alongside project)
         local_candidates = [
             resource_path(os.path.join("ffmpeg", "ffmpeg.exe")),
@@ -67,6 +60,17 @@ def _system_ffmpeg() -> str | None:
         for c in local_candidates:
             if os.path.isfile(c):
                 return c
+
+    found = shutil.which("ffmpeg") or shutil.which("ffmpeg.exe")
+    if found:
+        return found
+
+    if sys.platform == "win32":
+        local_app = os.environ.get("LOCALAPPDATA", "")
+        prog_files = os.environ.get("ProgramFiles", "C:\\Program Files")
+        prog_files_x86 = os.environ.get("ProgramFiles(x86)", "C:\\Program Files (x86)")
+        user_profile = os.environ.get("USERPROFILE", "")
+        prog_data = os.environ.get("ProgramData", "C:\\ProgramData")
 
         candidates = [
             os.path.join(prog_data, "chocolatey", "bin", "ffmpeg.exe"),
@@ -104,7 +108,7 @@ def _find_ffmpeg() -> str:
         return sys_ff
     # Fallback to imageio-ffmpeg bundled binary
     try:
-        import imageio_ffmpeg
+        import imageio_ffmpeg  # type: ignore[import-untyped]
         exe = imageio_ffmpeg.get_ffmpeg_exe()
         if exe and Path(exe).exists():
             return exe
@@ -281,6 +285,40 @@ _ENCODER_PROFILES = [
         ],
     },
     {
+        "name": "ffv1_vulkan",
+        "label": "FFV1  —  Vulkan GPU Lossless ⚡ (MKV)",
+        "is_hw": True,
+        "pixfmt": "yuv420p",
+        "requires_hw_ffmpeg": True,
+        "probe_size": "64x64",
+        "args": lambda q, w, h: [
+            "-level", "3", "-g", "1", "-slicecrc", "1",
+        ],
+    },
+    {
+        "name": "ffv1",
+        "label": "FFV1 10-bit 4:2:2  —  Archival Master (MKV)",
+        "is_hw": False,
+        "pixfmt": "yuv422p10le",
+        "requires_hw_ffmpeg": False,
+        "probe_size": "64x64",
+        "args": lambda q, w, h: [
+            "-level", "3", "-g", "1", "-slices", "16", "-slicecrc", "1", "-threads", "0",
+        ],
+    },
+    {
+        "name": "hevc_nvenc",
+        "label": "HEVC 10-bit  —  NVIDIA NVENC Master ⚡",
+        "is_hw": True,
+        "pixfmt": "p010le",
+        "requires_hw_ffmpeg": True,
+        "probe_size": "144x144",
+        "args": lambda q, w, h: [
+            "-preset", "p6", "-tune", "hq", "-profile:v", "main10",
+            "-rc", "vbr", "-cq", str(q), "-b:v", "0",
+        ],
+    },
+    {
         "name": "prores_ks",
         "label": "ProRes 422 HQ  —  Apple ProRes (NLE Master)",
         "is_hw": False,
@@ -336,10 +374,8 @@ def _friendly_hw_error(enc: str, stderr: str) -> str:
         if "not enough" in s and "surface" in s:
             return f"{enc}: not enough VRAM surfaces — try a lower resolution"
 
-    is_amf = "amf" in enc
-    if is_amf:
-        if "amf" in s or "driver" in s or "device" in s or "unsupported" in s:
-            return f"{enc}: AMD driver mismatch or GPU does not support this encoder"
+    if "amf" in enc and ("amf" in s or "driver" in s or "device" in s or "unsupported" in s):
+        return f"{enc}: AMD driver mismatch or GPU does not support this encoder"
 
     if "unsupported" in s or "not support" in s:
         return f"{enc}: GPU too old or codec not supported"

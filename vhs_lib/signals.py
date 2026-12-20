@@ -6,6 +6,7 @@ Provides a native Rust SIMD hot-path with a full NumPy fallback.
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 import cv2
 import numpy as np
@@ -13,8 +14,10 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 # Try to load the Rust extension
+_vhs_core: Any = None
 try:
-    import vhs_core as _vhs_core
+    import vhs_core as _vhs_core_mod
+    _vhs_core = _vhs_core_mod
     _RUST_AVAILABLE = True
     _RUST_HAS_ANALYSE_SIGNALS = hasattr(_vhs_core, "analyse_signals")
 except ImportError:

@@ -3,6 +3,7 @@ Unit tests for SMPTE timecodes, CMX 3600 EDL, and FFmpeg chapters export.
 """
 
 import pytest
+
 from vhs_lib.edl import (
     frames_to_tc,
     generate_chapters,

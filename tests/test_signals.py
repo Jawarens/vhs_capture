@@ -3,6 +3,7 @@ Unit tests for VHS signal analysis: Blue screen, Black screen, Luma, and Analog 
 """
 
 import numpy as np
+
 from vhs_lib.signals import (
     _numpy_blue_ratio,
     analyse_blue_ratio,
