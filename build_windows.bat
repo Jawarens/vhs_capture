@@ -10,18 +10,28 @@ echo Log: %LOGFILE%
 echo ==============================================================
 echo.
 
-:: ── Find Python and add its user Scripts dir to PATH ─────────────
-python --version >nul 2>&1
+:: ── Find Python (prefer workspace .venv) and add its Scripts dir to PATH ──
+set "PIP_USER=--user"
+if exist "%~dp0..\.venv\Scripts\python.exe" (
+    set "PY=^"%~dp0..\.venv\Scripts\python.exe^""
+    set "PIP_USER="
+) else if exist "%~dp0.venv\Scripts\python.exe" (
+    set "PY=^"%~dp0.venv\Scripts\python.exe^""
+    set "PIP_USER="
+) else (
+    set "PY=python"
+)
+%PY% --version >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Python not found. Install from https://python.org
     pause & exit /b 1
 )
-for /f "delims=" %%p in ('python -c "import sys; print(sys.executable)"') do set "PYEXE=%%p"
-for /f "delims=" %%p in ('python -c "import sysconfig; print(sysconfig.get_path(\"scripts\",\"nt_user\"))"') do set "PYUSERSCRIPTS=%%p"
-for /f "delims=" %%p in ('python -c "import sysconfig; print(sysconfig.get_path(\"scripts\"))"') do set "PYSCRIPTS=%%p"
+for /f "delims=" %%p in ('%PY% -c "import sys; print(sys.executable)"') do set "PYEXE=%%p"
+for /f "delims=" %%p in ('%PY% -c "import sysconfig; print(sysconfig.get_path(\"scripts\",\"nt_user\"))"') do set "PYUSERSCRIPTS=%%p"
+for /f "delims=" %%p in ('%PY% -c "import sysconfig; print(sysconfig.get_path(\"scripts\"))"') do set "PYSCRIPTS=%%p"
 
 :: Prepend user Scripts + cargo to PATH so maturin/pyinstaller are reachable
-set "PATH=%PYUSERSCRIPTS%;%PYSCRIPTS%;%USERPROFILE%\.cargo\bin;%PATH%"
+set "PATH=%PYSCRIPTS%;%PYUSERSCRIPTS%;%USERPROFILE%\.cargo\bin;%PATH%"
 
 echo Python: %PYEXE%
 echo Scripts: %PYUSERSCRIPTS%
@@ -72,7 +82,7 @@ echo Done.
 :: ── Install Python dependencies ──────────────────────────────────
 echo.
 echo Installing Python dependencies...
-python -m pip install --user --upgrade ^
+%PY% -m pip install %PIP_USER% --upgrade ^
     maturin PyQt6 opencv-python numpy ^
     sounddevice imageio-ffmpeg ^
     pyinstaller >> "%LOGFILE%" 2>&1
@@ -85,8 +95,8 @@ echo Done.
 :: ── Find maturin (handle --user install fallback) ─────────────────
 maturin --version >nul 2>&1
 if errorlevel 1 (
-    set "MATURIN=python -m maturin"
-    echo maturin via: python -m maturin
+    set "MATURIN=%PY% -m maturin"
+    echo maturin via: %PY% -m maturin
 ) else (
     set "MATURIN=maturin"
     echo maturin via: maturin
@@ -115,13 +125,13 @@ if "%WHEEL%"=="" (
     pause & exit /b 1
 )
 echo Installing: %WHEEL%
-python -m pip install --user --force-reinstall "%WHEEL%" >> "%LOGFILE%" 2>&1
+%PY% -m pip install %PIP_USER% --force-reinstall "%WHEEL%" >> "%LOGFILE%" 2>&1
 cd "%~dp0"
 echo vhs_core installed.
 
 :: ── Verify vhs_core loads ─────────────────────────────────────────
 echo.
-python -c "import vhs_core; print(' vhs_core OK')"
+%PY% -c "import vhs_core; print(' vhs_core OK')"
 if errorlevel 1 (
     echo WARNING: vhs_core failed to import -- app runs in fallback mode.
 )
@@ -141,12 +151,12 @@ if errorlevel 1 (
 :: ── Build standalone exe ──────────────────────────────────────────
 echo.
 echo Ensuring icons and Windows version metadata are current...
-python generate_icon.py >> "%LOGFILE%" 2>&1
+%PY% generate_icon.py >> "%LOGFILE%" 2>&1
 
 echo.
 echo Building standalone executable with Windows version info and icons...
 
-python -m PyInstaller ^
+%PY% -m PyInstaller ^
     --onefile ^
     --windowed ^
     --name "VHS Capture" ^
@@ -181,17 +191,17 @@ if errorlevel 1 (
 copy "%~dp0dist\VHS Capture.exe" "%~dp0dist\VHS Capture v0.4.1.exe" >nul 2>&1
 
 :: Refresh Windows Explorer shell icon cache
-python -c "import ctypes, os; ctypes.windll.shell32.SHChangeNotify(0x08000000, 0x0000, None, None); p = os.path.abspath('dist/VHS Capture.exe'); ctypes.windll.shell32.SHChangeNotify(0x00002000, 0x0005, p, None) if os.path.exists(p) else None" >nul 2>&1
+%PY% -c "import ctypes, os; ctypes.windll.shell32.SHChangeNotify(0x08000000, 0x0000, None, None); p = os.path.abspath('dist/VHS Capture.exe'); ctypes.windll.shell32.SHChangeNotify(0x00002000, 0x0005, p, None) if os.path.exists(p) else None" >nul 2>&1
 
 echo.
 echo ============================================================
 echo BUILD COMPLETE
 echo.
 echo Executables:
-echo   - dist\VHS Capture.exe (with embedded icon & version resource)
+echo   - dist\VHS Capture.exe (with embedded icon ^& version resource)
 echo   - dist\VHS Capture v0.4.1.exe
 echo.
-echo FFmpeg : bundled 9.1 shared build in ffmpeg\ & imageio-ffmpeg fallback
+echo FFmpeg : bundled 9.1 static build in ffmpeg\ ^& imageio-ffmpeg fallback
 echo GPU encoding : NVENC, Intel QuickSync, and AMD AMF supported
 echo ============================================================
 pause
